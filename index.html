@@ -22,8 +22,8 @@ const show=async k=>{
   const load=async e=>{try{
     if(e.dataset.p)e.poster=await url(e.dataset.p,'image/jpeg');
     if(e.tagName==='VIDEO'){e.src=await url(e.dataset.m,'video/mp4');e.controls=true}else e.src=await url(e.dataset.m,'image/jpeg')
-  }catch{setTimeout(()=>io.observe(e),4000)}};
-  const io=new IntersectionObserver(v=>v.forEach(x=>{if(x.isIntersecting){io.unobserve(x.target);load(x.target)}}),{rootMargin:'900px'});
+  }catch{delete e.dataset.w;setTimeout(()=>io.observe(e),4000)}};
+  const io=new IntersectionObserver(v=>v.forEach(x=>{if(x.isIntersecting)for(const e of x.target.closest('.cd')?.querySelectorAll('[data-m]')||[x.target]){io.unobserve(e);if(!e.dataset.w){e.dataset.w=1;load(e)}}}),{rootMargin:'900px'});
   js.forEach(t=>{const s=document.createElement('script');s.textContent=t;document.body.append(s)});
   document.querySelectorAll('[data-m]').forEach(e=>io.observe(e));
   if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
